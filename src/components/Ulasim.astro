@@ -1,0 +1,59 @@
+---
+// Ana sayfada raporlara üç yol: yıllar, haritadan ülkeler, hareketlilik türleri. Beş yılın hepsini kapsar.
+import Gezi from './Gezi.astro';
+import Yillar from './Yillar.astro';
+import { cizim, ulkeler as sekiller } from '../data/harita';
+import { bas, DONEMLER, yazi, type Hareketlilik } from '../data/veri';
+const hepsi = DONEMLER.flatMap((d) => d.H);
+const grupla = (al: (m: Hareketlilik) => string) => {
+  const g = new Map<string, Hareketlilik[]>();
+  for (const m of hepsi) g.set(al(m), [...(g.get(al(m)) ?? []), m]);
+  return [...g];
+};
+const ulkeler = grupla((m) => m.country).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'tr')).map(([ad, geziler]) => {
+  const kod = geziler[0]!.countryCode, d = cizim.get(sekiller.find((f) => String(f.id) === kod)!)!;
+  // Etiket, ülkenin en büyük parçasının ortasına
+  const n = [...d.split(/(?=M)/).sort((a, b) => b.length - a.length)[0]!.matchAll(/(-?\d+),(-?\d+)/g)];
+  const orta = (i: 1 | 2) => (Math.min(...n.map((p) => +p[i]!)) + Math.max(...n.map((p) => +p[i]!))) / 2;
+  return { ad, geziler, kod, d, x: orta(1), y: orta(2) };
+});
+const TUR: [Hareketlilik['activityType'], string][] = [
+  ['İşbaşı Gözlem', 'Öğretmenler Avrupa’daki okullarda derslere girip gözlem yaptı.'],
+  ['Kurs', 'Öğretmenler belirli bir konuda eğitim aldı.'],
+  ['Öğrenci Grup Hareketliliği', 'Öğrenciler, öğretmenleriyle birlikte yurt dışındaki bir okula katıldı.'],
+];
+const turler = new Map(grupla((m) => m.activityType));
+---
+<Yillar id="yillar" baslik="Yıllar" />
+
+<section class="ulkeler" id="ulkeler" data-ulkeler>
+  <div class="ulkeler__yan"><h2 class="bolum-ad" data-split="lines">Haritadan ülkeler</h2><p>{bas(yazi(ulkeler.length))} ülke. Haritadan ya da listeden birini seçin.</p>
+    {/* Harita fare ve dokunuş için kısayol; aynı seçim klavyeyle ve ekran okuyucuyla listeden yapılır. */}
+    <svg viewBox="-3850 -2450 4900 3000" aria-hidden="true">
+      <image href="/harita.svg" x="-6400" y="-4800" width="10000" height="10400" />
+      {ulkeler.map((u) => <g data-kod={u.kod}><path d={u.d} /><circle cx={u.x} cy={u.y} r="80" /></g>)}
+      {ulkeler.map((u) => <text x={u.x} y={u.y + 28}>{u.ad}</text>)}
+    </svg>
+  </div>
+  <div class="secenekler">{ulkeler.map((u) => <details name="ulke" data-ulke={u.kod}><summary>{u.ad}<span>{u.geziler.length}<span class="sr-only"> hareketlilik</span></span></summary><ul>{u.geziler.map((m) => <Gezi m={m} />)}</ul></details>)}</div>
+</section>
+
+<section class="turler" id="turler">
+  <h2 class="bolum-ad" data-split="lines">Hareketlilik türleri</h2>
+  <div class="secenekler">{TUR.map(([ad, ne]) => <details name="tur"><summary>{ad}<span>{turler.get(ad)!.length}<span class="sr-only"> hareketlilik</span></span></summary><p>{ne}</p><ul>{turler.get(ad)!.map((m) => <Gezi m={m} />)}</ul></details>)}</div>
+</section>
+<script>
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { onPage } from '../engine';
+  onPage(() => {
+    const kok = document.querySelector<HTMLElement>('[data-ulkeler]');
+    if (!kok) return;
+    kok.querySelectorAll<SVGGElement>('[data-kod]').forEach((g) => {
+      const d = kok.querySelector<HTMLDetailsElement>(`[data-ulke="${g.dataset.kod}"]`)!;
+      g.addEventListener('click', () => { d.open = true; d.scrollIntoView({ block: 'nearest' }); });
+      d.addEventListener('toggle', () => g.classList.toggle('secili', d.open));
+    });
+    // Açılan liste sayfayı uzatır: alttaki kaydırma sahnelerinin yeri yeniden ölçülür.
+    document.querySelectorAll('.secenekler details').forEach((d) => d.addEventListener('toggle', () => ScrollTrigger.refresh()));
+  });
+</script>

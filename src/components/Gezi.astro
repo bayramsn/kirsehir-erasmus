@@ -1,0 +1,6 @@
+---
+import type { Hareketlilik } from '../data/veri';
+interface Props { m: Hareketlilik }
+const { m } = Astro.props;
+---
+<li><a href={m.yol}><b>{m.kisa}{m.kisa !== m.country && `, ${m.country}`}</b><span>{m.title}</span><small>{m.year} raporu. {m.activityType}, {m.datesDisplay}</small></a></li>

@@ -44,7 +44,8 @@ onPage(({ intro }) => {
   const olc = () => {
     w = sahne.clientWidth; h = sahne.clientHeight; dar = w < 900 && h > w; dpr = Math.min(devicePixelRatio, dar ? 1.5 : 1.75);
     tuval.width = w * dpr; tuval.height = h * dpr;
-    R = dar ? Math.min(w * 0.38, h * 0.142) : Math.min(h * 0.35, w * 0.32, h * 0.487 - (h < 500 ? 86 : 100));
+    // Dar ekranda halkanın tepesi iki satırlık menünün altında kalmasın (86 px menü + yarım yıldız).
+    R = dar ? Math.min(w * 0.38, h * 0.142, h * 0.262 - 106) : Math.min(h * 0.35, w * 0.32, h * 0.487 - (h < 500 ? 86 : 100));
     mx = w / 2; my = dar ? h * 0.262 : h * 0.487;
     tam = dar ? { x: 0, y: 0, s: (w * 0.84) / 3800, ex: w * 0.93, ey: h * 0.5 } : { x: 0, y: 0, s: Math.min(w * 0.72, h * 1.28) / 3900, ex: w * 0.8, ey: h * 0.76 };
     const ex = dar ? w * 0.5 : w * 0.24, ey = dar ? h * 0.2 : h * 0.4;

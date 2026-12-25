@@ -2,6 +2,7 @@
 import Taban from '../../layouts/Taban.astro';
 import Yildiz from '../../components/Yildiz.astro';
 import Kunye from '../../components/Kunye.astro';
+import Ulasim from '../../components/Ulasim.astro';
 import Yillar from '../../components/Yillar.astro';
 import { bas, FOTO, GENISLIK, ilceAdi, KURUMLAR, okulu, site, src, tr, yazi, yilYollari, type Yil } from '../../data/veri';
 import { CIKIS, DURAK, GIRIS } from '../../data/hikaye';
@@ -40,6 +41,7 @@ const ilk = onsoz.paragraphs[0]!.split('. ')[0]! + '.';
       <div aria-hidden="true">{Array.from({ length: 12 - H.length }, () => <i class="gok__dolgu" data-dolgu><Yildiz /></i>)}</div>
       <div class="gok__giris" data-giris>
         <p data-okuma>{site.kurum}, {d.yil}. {bas(n)} hareketlilik, {yazi(SAYI.ulke)} ülke, {SAYI.katilimci}&nbsp;kişi.</p>
+        {!d.kok && <nav class="gok__yollar" aria-label="Raporlara üç yol"><a href="#yillar">Yıllar</a><a href="#ulkeler">Ülkeler</a><a href="#turler">Hareketlilik türleri</a></nav>}
         <p class="gok__kaydir" aria-hidden="true"><Yildiz />Kaydırın</p>
         <Kunye />
       </div>
@@ -67,9 +69,11 @@ const ilk = onsoz.paragraphs[0]!.split('. ')[0]! + '.';
         })}
       </div>
       <p class="gok__son" data-son>{bas(yazi(AYLAR.length))} ayda {n} kez gidildi, {n} kez dönüldü.</p>
-      <a class="gok__gec" href="#kisiler"><Yildiz />Yolculuğu geç</a>
+      <a class="gok__gec" href={d.kok ? '#kisiler' : '#yillar'}><Yildiz />Yolculuğu geç</a>
     </div>
   </section>
+
+  {!d.kok && <Ulasim />}
 
   <section class="kisiler" id="kisiler" data-kisiler>
     <div class="kisiler__sahne">
@@ -146,7 +150,7 @@ const ilk = onsoz.paragraphs[0]!.split('. ')[0]! + '.';
     <div class="mektup__imza"><p><b>{onsoz.author}</b><br />{onsoz.role}</p>
       <details><summary>Önsözün tamamı</summary>{onsoz.paragraphs.map((p) => <p>{p}</p>)}</details></div>
   </section>
-  <Yillar baslik="Öteki yılların yolculukları" simdiki={d.yil} />
+  {d.kok && <Yillar baslik="Öteki yılların yolculukları" simdiki={d.yil} />}
 </Taban>
 <script>
   import '../../motion/gok';

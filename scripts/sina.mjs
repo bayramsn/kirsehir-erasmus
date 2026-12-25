@@ -46,6 +46,11 @@ for (const [y, n] of [['2021', 9], ['2022', 9], ['2023', 7], ['2024', 8]]) {
   await p.goto(`${kok}/${y}/`);
   assert.deepEqual(await p.evaluate(() => ['.dizin li', '.gok__yildizlar a', '[data-dolgu]'].map((s) => document.querySelectorAll(s).length)), [n, n, 12 - n], y);
 }
+// Üç yol: haritada ülkeye basınca listesi açılır; ülkeler de türler de 45 hareketliliğin hepsini kapsar
+await p.goto(kok + '/'); await dur(3000); await p.click('.gok__yollar a[href="#ulkeler"]'); await dur(2500);
+await p.locator('[data-kod="380"] circle').click(); await dur(400);
+assert.ok(await p.locator('[data-ulke="380"][open] a').first().isVisible(), 'haritadan ülke açılmadı');
+assert.deepEqual(await p.evaluate(() => ['.yillar a', '.ulkeler li', '.turler li'].map((s) => document.querySelectorAll(s).length)), [5, 45, 45]);
 await p.goto(kok + '/okullar/'); await dur(2000); await p.click('.ust__yil a[href="/2023/okullar/"]'); await dur(2500);
 assert.ok(p.url().endsWith('/2023/okullar/')); assert.equal(await p.textContent('.ust__yil [aria-current]'), '2023');
 await p.goto(kok + '/arsiv/?q=Tefeyyüz'); await p.waitForSelector('[data-sonuc] a');
