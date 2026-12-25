@@ -1,0 +1,25 @@
+---
+import Taban from '../../layouts/Taban.astro';
+import { ilceAdi, yilYollari, type Yil } from '../../data/veri';
+export const getStaticPaths = yilYollari;
+interface Props { d: Yil }
+const { d } = Astro.props, { H, SAYI, okullar, ilceler } = d;
+const kisi = (id: string) => H.flatMap((m) => Object.entries(Object.groupBy(m.participants.filter((p) => p.schoolId === id), () => 'x')).map(([, ks]) => ({ m, ks: ks! })));
+const ulkeler = [...new Set(H.map((m) => m.country))];
+const kurum = (u: string) => H.filter((m) => m.country === u).flatMap((m) => m.hostInstitutions.map((h) => ({ h, m })));
+---
+<Taban d={d} baslik="Okullar" aciklama={`${d.yil} yılında Kırşehir’den giden ${SAYI.okul} okul ve onları karşılayan yabancı kurumlar. Kim, hangi okuldan, nereye gitti?`}>
+  <section class="ic-poster"><h1 data-split="lines" data-intro>{SAYI.okul} okuldan yola çıktılar</h1><p>{SAYI.ilce} ilçe, {SAYI.katilimci} kişi. Adların yanındaki şehir, gittikleri haftayı açar.</p></section>
+  <section class="ilceler">
+    {ilceler.map((ilce) => { const o = okullar.filter((x) => x.district === ilce); return (
+      <div class="ilce">
+        <div class="ilce__ad"><h2 data-split="lines">{ilceAdi(ilce)}</h2><p>{o.length} okul, {o.flatMap((x) => kisi(x.id)).reduce((t, k) => t + k.ks.length, 0)} kişi</p></div>
+        <ul>{o.map((x) => <li id={x.id}><h3>{x.name}</h3><ul>{kisi(x.id).map(({ m, ks }) => <li><span>{ks.map((k) => k.name).join(', ')}</span><a href={m.yol}>{m.kisa}<small>{m.datesDisplay}</small></a></li>)}</ul></li>)}</ul>
+      </div>
+    ); })}
+  </section>
+  <section class="karsilayan">
+    <h2 class="bolum-ad" data-split="lines">Kapıyı açanlar</h2>
+    <div>{ulkeler.map((u) => <div><h3>{u}</h3><ul>{kurum(u).map(({ h, m }) => <li><a href={m.yol}><b>{h.name}</b><span>{h.city}. {h.level}</span></a></li>)}</ul></div>)}</div>
+  </section>
+</Taban>

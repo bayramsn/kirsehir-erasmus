@@ -1,0 +1,97 @@
+---
+import Taban from '../../layouts/Taban.astro';
+import Yildiz from '../../components/Yildiz.astro';
+import Kare from '../../components/Kare.astro';
+import Buyutec from '../../components/Buyutec.astro';
+import { YILDIZ_YOL } from '../../motion/yildiz';
+import { ara, DONEMLER, okulu, src, tr, type Hareketlilik, type Yil } from '../../data/veri';
+export const getStaticPaths = () => DONEMLER.flatMap((d) => d.H.map((m, i) => ({ params: { slug: m.slug }, props: { d, m, sonraki: d.H[(i + 1) % d.H.length]! } })));
+interface Props { d: Yil; m: Hareketlilik; sonraki: Hareketlilik }
+const { d, m, sonraki } = Astro.props;
+const gruplar = Object.entries(Object.groupBy(m.participants, (p) => p.schoolId));
+const c = m.comparison;
+const SORU: [string, string | undefined][] = [['Bir ders ne kadar?', c.lessonDuration], ['Sınıflar nasıl?', c.classSize], ['Forma var mı?', c.uniformPolicy], ['Ödev?', c.homeworkApproach], ['Dijital araçlar ve yapay zekâ?', c.digitalAndAI], ['Özel eğitim?', c.specialEducation], ['Akılda kalan?', c.standoutPractice]];
+const kapaklar = new Set([m.kapak.ad]);
+// Günlükteki her güne, raporda aynı gün anlatılan sayfadan bir kare.
+const gunler = m.dailyLog.map((g) => {
+  const f = m.sayfalar.filter((s) => s.g === g.dayLabel).flatMap((s) => s.foto).filter((f) => !kapaklar.has(f.ad)).sort((a, b) => b.w / b.h - a.w / a.h)[0];
+  if (f) kapaklar.add(f.ad);
+  return { ...g, f };
+});
+const r = Math.min(46, (m.km / 3700) * 46), rad = (m.aci * Math.PI) / 180;
+---
+<Taban d={d} baslik={m.title} aciklama={m.summary.slice(0, 155).replace(/\s\S*$/, '') + '…'} gorsel={src(m.slug, m.kapak)} ton="kobalt">
+  <section class="hk-poster">
+    <h1><span class="hk-poster__yer" style={`--n:${m.kisa.length}`} data-split="chars" data-intro>{m.kisa}</span><span class="hk-poster__ad" data-split="lines" data-intro data-delay="0.35">{m.title}</span></h1>
+    <div class="hk-poster__alt">
+      <svg class="pusula" viewBox="-54 -54 108 108" role="img" aria-label={`Kırşehir’den ${ara(m)} yönünde`}>
+        {[12.4, 24.9, 37.3, 49.7].map((x) => <circle r={x} />)}
+        <line x2={Math.sin(rad) * r} y2={-Math.cos(rad) * r} pathLength="1" />
+        <circle class="merkez" r="1.6" />
+        <g transform={`translate(${Math.sin(rad) * r} ${-Math.cos(rad) * r}) scale(.14) translate(-50 -50)`}><path d={YILDIZ_YOL} /></g>
+      </svg>
+      <dl data-reveal="fade" data-intro data-delay="0.5">
+        <div><dt>Ülke</dt><dd>{m.country}</dd></div><div><dt>Tarih</dt><dd>{m.datesDisplay}</dd></div>
+        <div><dt>Tür</dt><dd>{m.activityType}</dd></div><div><dt>Kırşehir’den</dt><dd>{ara(m)}</dd></div>
+        <div><dt>Giden</dt><dd>{m.participants.length} kişi</dd></div><div><dt>Raporda</dt><dd>sayfa {m.pdfPages.join('-')}</dd></div>
+      </dl>
+    </div>
+  </section>
+  <div class="hk-kapak"><div data-kapak><img src={src(m.slug, m.kapak)} srcset={`${src(m.slug, m.kapak, 'o')} 960w, ${src(m.slug, m.kapak)} 1600w`} sizes="100vw" width={m.kapak.w} height={m.kapak.h} alt={m.kapakAlt} /></div></div>
+
+  <nav class="ici" aria-label="Bu sayfada"><a href="#ozet">Özet</a><a href="#gunluk">Gözlemler</a><a href="#okul">Okul</a><a href="#rapor">Rapor ve {m.foto.length} fotoğraf</a></nav>
+
+  <section class="ozet" id="ozet">
+    <p class="ozet__metin" data-yan>{m.summary.split(' ').map((k) => <Fragment><span>{k}</span>{' '}</Fragment>)}</p>
+    <div class="ozet__kunye">
+      <div><h2>Gidenler</h2>
+        <ul class="gidenler">{gruplar.map(([id, ks]) => <li>{ks!.map((k) => <b>{k.name}{k.role === 'Refakatçi Öğretmen' && ' (refakatçi)'}</b>)}<span>{okulu[id]!.name}{okulu[id]!.district !== 'Bilinmiyor' && `, ${okulu[id]!.district}`}</span></li>)}</ul>
+        {m.accompanyingNote && <p class="dip">{m.accompanyingNote}</p>}
+      </div>
+      <div><h2>Karşılayanlar</h2>
+        {m.hostInstitutions.map((h) => <article class="kurum"><h3>{h.name}</h3><p class="dip">{h.type}. {h.level}{h.foundedYear && `. Kuruluş ${h.foundedYear}`}</p><p>{h.description}</p><ul>{h.highlights.map((x) => <li>{x}</li>)}</ul></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="gunluk" id="gunluk">
+    <h2 class="bolum-ad" data-split="lines">{/^(Gözlem|Bölüm)/.test(gunler[0]!.dayLabel) ? "Ne gözlendi?" : "Günlük"}</h2>
+    <ol>
+      {gunler.map((g) => (
+        <li class:list={{ fotosuz: !g.f }}>
+          <p class="gunluk__gun">{g.dayLabel}</p>
+          <div><h3>{g.title}</h3><p>{g.summary}</p><ul>{g.observations.map((o) => <li>{o}</li>)}</ul>{g.quote && <blockquote>“{g.quote}”</blockquote>}{g.culturalSite && <p class="dip">Gezilen yer: {g.culturalSite}</p>}</div>
+          {g.f && <div class="gunluk__foto" data-reveal="yildiz"><Kare slug={m.slug} f={g.f} baslik={g.title} yer={m.kisa} /></div>}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="soru" id="okul">
+    <div class="soru__sol"><h2 data-split="lines">Okulda ne gördüler?</h2><ul>{m.educationSystemOverview.map((x) => <li>{x}</li>)}</ul></div>
+    <dl>{SORU.filter(([, y]) => y).map(([s, y]) => <div><dt>{s}</dt><dd>{y}</dd></div>)}</dl>
+  </section>
+
+  <section class="ders-cikan">
+    <h2 data-split="lines">Kırşehir’e ne döndü?</h2>
+    <ul>{m.keyTakeaways.map((k) => <li><Yildiz />{k}</li>)}</ul>
+    <div class="ders-cikan__alt"><p><b>Görülen yerler</b>{m.culturalVisits.join(', ')}</p><p><b>Konular</b>{m.themes.join(', ')}</p></div>
+  </section>
+
+  <section class="rapor" id="rapor">
+    <h2 class="bolum-ad" data-split="lines">Raporun kendisi, sayfa sayfa</h2>
+    {m.sayfalar.map((s) => (
+      <article class:list={['sayfa', { yazisiz: !s.p.length, tek: s.foto.length === 1 }]} id={`s-${s.no}`}>
+        <header><p>s. {s.no}{s.g && <span>{s.g}</span>}</p><h3>{s.b}</h3></header>
+        {s.p.length > 0 && <div class="sayfa__yazi">{s.p.map((p) => <p>{p}</p>)}</div>}
+        {s.foto.length > 0 && <div class="sayfa__foto">{s.foto.map((f, i) => <Kare slug={m.slug} f={f} baslik={s.b} yer={m.kisa} no={i + 1} n={s.foto.length} />)}</div>}
+      </article>
+    ))}
+  </section>
+
+  <a class="sonraki" href={sonraki.yol}>
+    <span class="sonraki__foto"><img src={src(sonraki.slug, sonraki.kapak, 'o')} width={sonraki.kapak.w} height={sonraki.kapak.h} alt="" loading="lazy" /></span>
+    <span class="sonraki__yazi">Sıradaki durak<b>{sonraki.kisa}</b>{sonraki.title}</span>
+  </a>
+  <Buyutec />
+</Taban>

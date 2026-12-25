@@ -1,0 +1,25 @@
+---
+import Taban from '../../layouts/Taban.astro';
+import { bas, yazi, yilYollari, type Yil } from '../../data/veri';
+import type { EducationComparison } from '../../data/types';
+export const getStaticPaths = yilYollari;
+interface Props { d: Yil }
+const { d } = Astro.props, { H } = d;
+const TUM: [keyof EducationComparison, string, string][] = [
+  ['lessonDuration', 'Dersler nasıl akıyor?', 'sure'], ['classSize', 'Sınıflar nasıl?', 'sinif'], ['uniformPolicy', 'Forma giyiliyor mu?', 'forma'],
+  ['homeworkApproach', 'Ödev veriliyor mu?', 'odev'], ['digitalAndAI', 'Dijital araçlar ve yapay zekâ nerede?', 'dijital'],
+  ['specialEducation', 'Özel eğitim nasıl işliyor?', 'ozel'], ['standoutPractice', 'Dönerken akılda ne kaldı?', 'akilda'],
+];
+// Eski raporlar her soruyu cevaplamıyor: cevapsız soru ve hareketlilik listeye girmez.
+const SORU = TUM.filter(([k]) => H.some((m) => m.comparison[k])), eksik = H.some((m) => TUM.some(([k]) => !m.comparison[k]));
+---
+<Taban d={d} baslik="Karşılaştırma" aciklama={`${d.yil} raporundan ${yazi(SORU.length)} soru, ${yazi(H.length)} hareketlilik: ders süresi, sınıf mevcudu, dijital araçlar, özel eğitim ve öne çıkan uygulamalar yan yana.`}>
+  <section class="ic-poster"><h1 data-split="lines" data-intro>{bas(yazi(SORU.length))} soru, {yazi(H.length)} {eksik ? 'hafta' : 'cevap'}</h1><p>Kırşehirli öğretmenler her okulda aynı şeylere baktı. Cevaplar raporun ilgili bölümlerinden derlendi.{eksik && ' Raporun değinmediği sorularda o hafta listede yok.'}</p></section>
+  <nav class="ici" aria-label="Sorular">{SORU.map(([, s, id]) => <a href={`#${id}`}>{s}</a>)}</nav>
+  {SORU.map(([k, s, id]) => (
+    <section class="cevap" id={id}>
+      <h2 data-split="lines">{s}</h2>
+      <ul>{H.filter((m) => m.comparison[k]).map((m) => <li><a href={m.yol}>{m.kisa}<small>{m.country}, {m.activityType.toLocaleLowerCase('tr')}</small></a><p>{m.comparison[k]}</p></li>)}</ul>
+    </section>
+  ))}
+</Taban>

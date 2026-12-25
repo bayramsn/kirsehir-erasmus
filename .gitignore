@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.shots/
+.DS_Store
+__pycache__/
+.env
+.env.*
+scripts/_gecici*
+
+# Kaynak rapor PDF'leri: çoğu GitHub'ın 100 MB dosya sınırını aşıyor
+/*.pdf

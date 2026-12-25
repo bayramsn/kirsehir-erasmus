@@ -1,0 +1,30 @@
+@font-face { font-family: Archivo; src: url('@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: Archivo; src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --c-bg: #e9eef0;        /* kireçtaşı, soğuk */
+  --c-fg: #07243a;        /* mürekkep */
+  --c-muted: #48606f;
+  --c-line: rgb(7 36 58 / 0.18);
+  --c-accent: #0b3bd9;    /* kobalt */
+  --c-kobalt: #0b3bd9;
+  --c-kara: #0932bd;      /* haritada kara */
+  --c-sari: #ffd21f;      /* yıldız */
+  --c-cini: #00716f;      /* turkuaz */
+  --c-curtain: var(--c-kobalt);
+  --f-display: Archivo, 'Arial Narrow', sans-serif;
+  --f-body: Archivo, system-ui, sans-serif;
+  --t-mega: clamp(3.5rem, 1rem + 12vw, 13rem);
+  --t-xl: clamp(2.6rem, 1.5rem + 4.8vw, 6.2rem);
+  --t-l: clamp(1.6rem, 1.2rem + 1.7vw, 2.9rem);
+  --t-m: clamp(1.2rem, 1.08rem + 0.5vw, 1.55rem);
+  --t-body: clamp(1rem, 0.96rem + 0.16vw, 1.125rem);
+  --t-s: 0.9rem;
+  --t-xs: 0.8125rem;
+  --u: clamp(0.5rem, 0.35rem + 0.6vw, 1rem);
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2.5rem);
+  --radius: 0px;
+  --z-content: 1; --z-header: 50; --z-curtain: 90; --z-loader: 100;
+  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --yildiz: polygon(50.00% 0.00%, 61.23% 34.55%, 97.55% 34.55%, 68.16% 55.90%, 79.39% 90.45%, 50.00% 69.10%, 20.61% 90.45%, 31.84% 55.90%, 2.45% 34.55%, 38.77% 34.55%);
+}

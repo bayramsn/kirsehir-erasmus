@@ -1,0 +1,8 @@
+---
+import Taban from '../layouts/Taban.astro';
+import Yildiz from '../components/Yildiz.astro';
+---
+<Taban baslik="Sayfa bulunamadı" ton="kobalt">
+  <section class="kayip"><div class="kayip__halka" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i style={`--i:${i}`} class:list={{ dusen: i === 3 }}><Yildiz /></i>)}</div>
+    <div><h1>Bu yıldız haritada yok</h1><p>Adres değişmiş ya da yanlış yazılmış olabilir.</p><p><a class="dugme sari" href="/">Haritaya dön</a> <a class="dugme" href="/arsiv/">Raporda arayın</a></p></div></section>
+</Taban>

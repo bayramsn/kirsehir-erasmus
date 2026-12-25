@@ -1,0 +1,151 @@
+---
+import Taban from '../../layouts/Taban.astro';
+import Yildiz from '../../components/Yildiz.astro';
+import Kunye from '../../components/Kunye.astro';
+import Yillar from '../../components/Yillar.astro';
+import { bas, FOTO, GENISLIK, ilceAdi, KURUMLAR, okulu, site, src, tr, yazi, yilYollari, type Yil } from '../../data/veri';
+import { CIKIS, DURAK, GIRIS } from '../../data/hikaye';
+export const getStaticPaths = yilYollari;
+interface Props { d: Yil }
+const { d } = Astro.props, { H, SAYI, AYLAR, onsoz } = d, ilceler = [...d.ilceler], n = yazi(H.length);
+const enUzun = Math.max(60, ...(d.ders?.liste.map((x) => x[3]) ?? []));
+const kare = (slug: string, ad: string) => { const f = FOTO[slug]!.find((x) => x.ad === ad); if (!f) throw new Error(`Fotoğraf yok: ${slug}/${ad}`); return f; };
+const kisiler = H.flatMap((m) => m.participants).map((p) => ({ rol: p.role === 'Öğrenci' ? 'Öğrenci' : 'Öğretmen', ilce: okulu[p.schoolId]!.district }));
+const say = (x: string) => kisiler.filter((k) => k.ilce === x).length;
+const ilk = onsoz.paragraphs[0]!.split('. ')[0]! + '.';
+---
+<Taban ton="kobalt" d={d}>
+  <section class="gok" data-gok style={`--ekran:${GIRIS + H.length * DURAK + CIKIS + 1}`} aria-label={`${bas(n)} hareketliliğin yolculuğu`}>
+    <div class="gok__sahne" data-sahne>
+      <img class="gok__yedek" src={`${d.kok}/harita.svg`} width="1000" height="1040" alt="" loading="lazy" />
+      <canvas aria-hidden="true"></canvas>
+      <h1 class="gok__baslik">
+        <span data-satir><span style="font-stretch:103.7%">ERASMUS+</span></span>{' '}
+        <span data-satir><span style="font-stretch:82.5%">OKUL EĞİTİMİ</span></span>{' '}
+        <span data-satir><span style="font-stretch:65%">AKREDİTASYONU</span></span>
+      </h1>
+      <ol class="gok__yildizlar">
+        {H.map((m) => (
+          <li>
+            <a href={m.yol} data-yildiz data-x={m.x.toFixed(1)} data-y={m.y.toFixed(1)} data-km={m.km} data-yon={m.yonAdi} data-kay={m.kay} data-gun={m.takvim.toFixed(4)} data-bilgi={`${m.kisa}, ${m.country}: ${m.title}`} style={`--x:${m.x.toFixed(0)};--y:${m.y.toFixed(0)};--kay:${m.kay}`} aria-label={`${m.kisa}, ${m.country}, ${m.datesDisplay}: ${m.title}`}>
+              <Yildiz /><span class:list={['gok__etiket', `e-${m.yon}`]} data-etiket>{m.kay < 1 && m.kisa}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      {/* Halka hep on iki yıldız: hareketliliği olmayan yıldızlar harita açılırken söner. */}
+      <div aria-hidden="true">{Array.from({ length: 12 - H.length }, () => <i class="gok__dolgu" data-dolgu><Yildiz /></i>)}</div>
+      <div class="gok__giris" data-giris>
+        <p data-okuma>{site.kurum}, {d.yil}. {bas(n)} hareketlilik, {yazi(SAYI.ulke)} ülke, {SAYI.katilimci}&nbsp;kişi.</p>
+        <p class="gok__kaydir" aria-hidden="true"><Yildiz />Kaydırın</p>
+        <Kunye />
+      </div>
+      <p class="gok__not" data-not>Haritanın merkezi Kırşehir. Yıldızlar gerçek yönünde ve gerçek uzaklığında duruyor; halkalar 500 km arayla.</p>
+      <div class="gok__sayac" data-sayac aria-hidden="true">
+        <p><b data-km>0</b> km <span data-yon></span></p>
+        <div class="gok__cizgi"><i data-ay></i></div>
+        <div class="gok__aylar">{AYLAR.map((a) => <span>{a}</span>)}</div>
+      </div>
+      <div class="kartlar">
+        {H.map((m) => {
+          const k = d.durak[m.slug]!, f = kare(m.slug, k.foto);
+          return (
+            <article class="kart" data-kart>
+              <div class="kart__foto" data-foto><img src={src(m.slug, m.kapak, 'o')} width={m.kapak.w} height={m.kapak.h} alt={m.kapakAlt} loading="lazy" decoding="async" /></div>
+              <div class="kart__rozet" data-rozet><img src={src(m.slug, f, true)} width={f.w} height={f.h} alt={k.alt} loading="lazy" decoding="async" /></div>
+              <div class="kart__yazi" data-yazi>
+                <p class="kart__tarih">{m.country}, {m.datesDisplay}. {m.activityType}, {m.participants.length} kişi</p>
+                <h2>{m.kisa}</h2>
+                <p>{k.fikir}</p>
+                <a class="dugme sari" href={m.yol} aria-label={`Haftayı oku: ${m.kisa}, ${m.title}`}>Haftayı oku</a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <p class="gok__son" data-son>{bas(yazi(AYLAR.length))} ayda {n} kez gidildi, {n} kez dönüldü.</p>
+      <a class="gok__gec" href="#kisiler"><Yildiz />Yolculuğu geç</a>
+    </div>
+  </section>
+
+  <section class="kisiler" id="kisiler" data-kisiler>
+    <div class="kisiler__sahne">
+      <div class="kisiler__yazi">
+        <div class="etkin" data-adim><h2><b>{SAYI.katilimci}</b> kişi gitti</h2><p>Gökteki {n} yıldızın arkasında, bir haftasını Avrupa’da gözlem ve eğitimle geçiren {SAYI.katilimci} katılımcı var.</p></div>
+        <div data-adim><h2><b>{SAYI.ogretmen}</b> öğretmen, <b>{SAYI.ogrenci}</b> öğrenci</h2><p>{d.ogrenci}</p></div>
+        <div data-adim><h2><b>{SAYI.ilce}</b> ilçe, <b>{SAYI.okul}</b> okul</h2><p>En kalabalık grup {ilceler.sort((a, b) => say(b) - say(a))[0]} ilçesinden: {say(ilceler[0]!)} kişi. <a href={`${d.kok}/okullar/`}>Okulların tamamı</a></p></div>
+      </div>
+      <div class="kisiler__alan" data-kisi-alan>
+        <div class="grup" data-grup="hep"><b>{SAYI.katilimci}</b> katılımcı</div>
+        <div class="grup" data-grup="rol" data-deger="Öğretmen"><b>{SAYI.ogretmen}</b> öğretmen</div>
+        <div class="grup" data-grup="rol" data-deger="Öğrenci"><b>{SAYI.ogrenci}</b> öğrenci</div>
+        {ilceler.map((x) => <div class="grup" data-grup="ilce" data-deger={x}><b>{say(x)}</b> {ilceAdi(x)}</div>)}
+        <div class="kisi-kutu" aria-hidden="true">{kisiler.map((k) => <i data-kisi data-rol={k.rol} data-ilce={k.ilce}></i>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kurumlar" data-kurumlar aria-labelledby="kurum-ad">
+    <div class="kurumlar__sahne" data-kurum-sahne>
+      <h2 id="kurum-ad">Bu yolu kim açtı?</h2>
+      <ul>
+        {KURUMLAR.map((k) => (
+          <li data-kurum>
+            <a href={k.url} target="_blank" rel="noopener" aria-label={`${k.ad} (yeni sekmede açılır)`}><Yildiz /><img src={`/logo/${k.dosya}.webp`} width={k.w} height={k.h} alt="" loading="lazy" decoding="async" /></a>
+            <div data-rol><h3>{k.baslik}</h3><p>{k.rol.replace('{n}', bas(n)).replace('{okul}', String(SAYI.okul))}</p></div>
+          </li>
+        ))}
+      </ul>
+      <div class="kurumlar__son" data-kurum-son><p>Görüşler bize ait, Avrupa Komisyonu’na değil.</p><p>{site.uyari}</p></div>
+    </div>
+  </section>
+
+  <section class="dizin" id="hareketlilikler">
+    <h2 class="bolum-ad" data-split="lines">Hareketlilikler, gidiş sırasıyla</h2>
+    <ol data-dizin>
+      {H.map((m) => (
+        <li>
+          <a href={m.yol} data-foto={src(m.slug, m.kapak, true)}>
+            <Yildiz />
+            <span class="dizin__ulke" data-genis={GENISLIK[m.country] ?? 100} style={`font-stretch:${GENISLIK[m.country] ?? 100}%`}>{m.country}</span>
+            <img src={src(m.slug, m.kapak, true)} width={m.kapak.w} height={m.kapak.h} alt="" loading="lazy" decoding="async" />
+            <span class="dizin__ad"><b>{m.city}</b>{m.title}</span>
+            <span class="dizin__meta">{m.datesDisplay}<br />{m.activityType}</span>
+            <span class="dizin__km">{tr(m.km)} km</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <div class="onizleme" data-onizleme aria-hidden="true"><img src={src(H[0]!.slug, H[0]!.kapak, true)} alt="" width="560" height="560" loading="lazy" /></div>
+  </section>
+
+  <section class="nehir" aria-labelledby="nehir-ad">
+    <h2 id="nehir-ad" class="bolum-ad" data-split="lines">Çantadan çıkan {SAYI.foto} kareden birkaçı</h2>
+    {d.nehir.map((sira) => (
+      <div class="nehir__kap"><ul data-nehir>
+        {sira.map(([slug, ad, yazi]) => { const f = kare(slug, ad), m = H.find((x) => x.slug === slug)!; return (
+          <li><a href={`${m.yol}#s-${f.s}`}><span><img src={src(slug, f, true)} width={f.w} height={f.h} alt="" loading="lazy" decoding="async" style={`aspect-ratio:${f.w}/${f.h}`} /></span>{yazi}</a></li>
+        ); })}
+      </ul></div>
+    ))}
+  </section>
+
+  {d.ders && <section class="ders">
+    <div><h2 data-split="lines">Bir ders kaç dakika?</h2><p>{d.ders.yazi}</p><a class="dugme" href={`${d.kok}/karsilastirma/`}>Yedi soruda karşılaştırın</a></div>
+    <ul>
+      {d.ders.liste.map(([ad, slug, a, b]) => <li><a href={`/hareketlilik/${slug}/`}>{ad}</a><span class="ders__cubuk"><i data-cubuk style={`width:${(b / enUzun) * 100}%`} class:list={{ uzar: b > a }}><em style={`width:${(a / b) * 100}%`}></em></i></span><b>{a === b ? a : `${a}-${b}`}<small> dk</small></b></li>)}
+    </ul>
+  </section>}
+
+  <section class="mektup">
+    <figure data-reveal="yildiz"><img src="/foto/mudur.webp" width="1200" height="750" alt={`${onsoz.author}, makamında`} loading="lazy" /></figure>
+    <blockquote><p data-yan>{ilk.split(' ').map((k) => <Fragment><span>{k}</span>{' '}</Fragment>)}</p></blockquote>
+    <div class="mektup__imza"><p><b>{onsoz.author}</b><br />{onsoz.role}</p>
+      <details><summary>Önsözün tamamı</summary>{onsoz.paragraphs.map((p) => <p>{p}</p>)}</details></div>
+  </section>
+  <Yillar baslik="Öteki yılların yolculukları" simdiki={d.yil} />
+</Taban>
+<script>
+  import '../../motion/gok';
+  import '../../motion/kisiler';
+</script>

@@ -1,0 +1,96 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import latinExt from '@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2?url';
+import latin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import { DONEMLER, menu, site, tr, yilYolu, type Yil } from '../data/veri';
+import Kunye from '../components/Kunye.astro';
+import Yildiz from '../components/Yildiz.astro';
+import '../styles/tokens.css';
+import '../styles/engine.css';
+import '../styles/site.css';
+interface Props { d?: Yil; baslik?: string; aciklama?: string; gorsel?: string; ton?: 'kobalt' | 'acik' }
+// d verilmezse sayfa bütün yılların ortağıdır (arşiv, 404); menü son yıla gider.
+const { d: yil, baslik, gorsel = '/og.png', ton = 'acik', ...p } = Astro.props;
+const d = yil ?? DONEMLER[0]!, aciklama = p.aciklama ?? d.aciklama, burasi = Astro.url.pathname, menusu = menu(d.kok);
+const ad = yil ? d.ad : `${site.ad} 2021-2025`;
+const tamBaslik = baslik ? `${baslik} | ${ad}` : `${site.tamAd} | Kırşehir ${d.yil}`;
+const adres = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Report', name: `${d.ad} toplu raporu`, inLanguage: 'tr', url: adres,
+  identifier: d.proje, publisher: { '@type': 'GovernmentOrganization', name: site.kurum }, description: aciklama,
+};
+---
+<!doctype html>
+<html lang="tr" transition:animate="none" data-ton={ton}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tamBaslik}</title>
+    <meta name="description" content={aciklama} />
+    <link rel="canonical" href={adres} />
+    <meta name="theme-color" content="#0b3bd9" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={latinExt} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content={tamBaslik} />
+    <meta property="og:description" content={aciklama} />
+    <meta property="og:url" content={adres} />
+    <meta property="og:image" content={new URL(gorsel, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+      // Betikler inmezse yükleyici ve gizli başlıklar takılı kalmasın.
+      setTimeout(() => { const h = document.documentElement.classList; if (!h.contains('is-booted')) h.remove('js', 'motion'); }, 7000);
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">İçeriğe geç</a>
+    <div id="curtain" transition:persist="curtain" aria-hidden="true"></div>
+    {/* Yükleyici yalnızca ana sayfada: iç sayfaya arama sonucundan gelen beklemesin. */}
+    {Astro.url.pathname === '/' && (
+    <div id="loader" role="status" aria-label="Yükleniyor">
+      <div data-loader-out><Yildiz /><span><b data-loader-count>0</b>/12</span></div>
+    </div>
+    )}
+    <header class="ust">
+      <a class="ust__ad" href={`${d.kok}/`} aria-label={`${d.ad}, ana sayfa`}><Yildiz /><span>{site.ad}</span></a>
+      <nav class="ust__yil" aria-label="Rapor yılı">
+        {DONEMLER.toReversed().map((x) => <a href={yilYolu(x, burasi)} aria-current={x === yil ? 'true' : undefined}>{x.yil}</a>)}
+      </nav>
+      <nav aria-label="Ana menü">
+        {menusu.map((m) => <a href={m.yol} aria-current={burasi.startsWith(m.burada) ? 'page' : undefined}>{m.ad}</a>)}
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="alt">
+      <div class="alt__final">
+        <div class="alt__halka" data-halka aria-hidden="true"><div>{Array.from({ length: 12 }, (_, i) => <i style={`--i:${i}`}><Yildiz /></i>)}</div></div>
+        <p class="alt__soz">Kırşehir’den<br />Avrupa’ya</p>
+      </div>
+      <div class="alt__bilgi">
+        <nav aria-label="Alt menü">{menusu.map((m) => <a href={m.yol}>{m.ad}</a>)}</nav>
+        <div>
+          <h2><a href="https://kirsehir.meb.gov.tr/" target="_blank" rel="noopener">{site.kurum}</a></h2>
+          {yil
+            ? <p>Proje no {d.proje}. {d.yil} sayfalarındaki {d.SAYI.foto} fotoğraf ve bütün gözlemler, {d.sayfa} sayfalık {d.yil} toplu raporundan alındı.</p>
+            : <p>Bu sitedeki {tr(DONEMLER.reduce((t, x) => t + x.SAYI.foto, 0))} fotoğraf ve bütün gözlemler, 2021-2025 toplu raporlarından alındı.</p>}
+        </div>
+        <p class="alt__uyari">{site.uyari}</p>
+      </div>
+      <Kunye />
+    </footer>
+    <script>
+      import { start } from '../engine/astro';
+      import { setupMotion } from '../motion/setup';
+      import '../motion/sayfa';
+      import '../motion/kurumlar';
+      start(setupMotion);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+---
+// Büyüteçte açılan rapor fotoğrafı
+import { src, type Foto } from '../data/veri';
+interface Props { slug: string; f: Foto; baslik: string; yer: string; no?: number; n?: number }
+const { slug, f, baslik, yer, no = 1, n = 1 } = Astro.props;
+const alt = `${yer}: ${baslik}${n > 1 ? `, kare ${no}` : ''}`;
+---
+<button type="button" class="kare" style={`--o:${(f.w / f.h).toFixed(3)}`} data-buyut={src(slug, f)} data-yazi={`${yer}. ${baslik}. Rapor sayfa ${f.s}`} aria-label={`Büyüt: ${alt}`}>
+  <img src={src(slug, f, true)} width={f.w} height={f.h} alt={alt} loading="lazy" decoding="async" />
+</button>

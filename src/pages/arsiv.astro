@@ -1,0 +1,67 @@
+---
+import Taban from '../layouts/Taban.astro';
+import Yillar from '../components/Yillar.astro';
+import { DONEMLER } from '../data/veri';
+const toplam = DONEMLER.reduce((t, d) => t + d.sayfa, 0);
+const oneri = ['kütüphane', 'yapay zekâ', 'forma', 'spor', 'özel eğitim', 'kantin'];
+---
+<Taban baslik="Arşiv" aciklama={`2021-2025 raporlarının ${toplam} sayfasında arayın: her sonuç, metnin ve fotoğrafların durduğu sayfaya gider.`}>
+  <section class="ic-poster arama">
+    <h1 data-split="lines" data-intro>{toplam} sayfanın içinde arayın</h1>
+    <form role="search" data-arama>
+      <label for="q">Beş yılın raporunda aranacak kelime</label>
+      <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" maxlength="80" />
+      <p class="arama__oneri">Deneyin: {oneri.map((o) => <button type="button" data-oneri={o}>{o}</button>)}</p>
+    </form>
+    <p class="dip" role="status" data-durum></p>
+  </section>
+  <section class="sonuclar" aria-label="Arama sonuçları"><ol data-sonuc></ol></section>
+  <section class="icindekiler" data-icindekiler>
+    <h2 class="bolum-ad">Raporların içindekiler</h2>
+    {DONEMLER.map((d, i) => <details open={i === 0}><summary>{d.yil}</summary><div>{d.H.map((m) => <div><h3><a href={m.yol}>{m.kisa}</a><small>{m.datesDisplay}, s. {m.pdfPages.join('-')}</small></h3><ol>{m.sayfalar.filter((s) => s.p.length).map((s) => <li><a href={`${m.yol}#s-${s.no}`}><span>{s.no}</span>{s.b}</a></li>)}</ol></div>)}</div></details>)}
+  </section>
+  <Yillar baslik="Yıl yıl yolculuklar" />
+</Taban>
+<script>
+  import { onPage } from '../engine';
+  type Satir = [no: number, slug: string, yer: string, baslik: string, metin: string, yil: number];
+  let veri: Promise<Satir[]> | null = null;
+  // Türkçe harfleri bire bir eşler: uzunluk değişmez, vurgu konumu kaymaz.
+  const ESLE: Record<string, string> = { İ: 'i', I: 'i', ı: 'i', Ş: 's', ş: 's', Ğ: 'g', ğ: 'g', Ü: 'u', ü: 'u', Ö: 'o', ö: 'o', Ç: 'c', ç: 'c', Â: 'a', â: 'a', Î: 'i', î: 'i', '’': "'" };
+  const sade = (s: string) => s.replace(/[^\x00-\x60\x7b-\x7f]|I/g, (h) => ESLE[h] ?? h).replace(/[A-Z]/g, (h) => h.toLowerCase());
+  // Yalnızca sözcük başında eşleşir: "forma" araması "performans"ı getirmez.
+  const yer = (metin: string, s: string) => { let i = metin.indexOf(s); while (i > 0 && /[a-z0-9]/.test(metin[i - 1]!)) i = metin.indexOf(s, i + 1); return i; };
+  let hazir: Satir[] | null = null; // bir kez indikten sonra sonuçlar beklemeden çizilir: geri dönüşte sayfa boyu ve konum korunur
+  onPage(() => {
+    const form = document.querySelector<HTMLFormElement>('[data-arama]');
+    if (!form) return;
+    const q = form.querySelector('input')!, liste = document.querySelector<HTMLElement>('[data-sonuc]')!, durum = document.querySelector<HTMLElement>('[data-durum]')!, icin = document.querySelector<HTMLElement>('[data-icindekiler]')!;
+    let bekle = 0;
+    const ara = async () => {
+      const s = sade(q.value.trim());
+      history.replaceState(history.state, '', s ? `?q=${encodeURIComponent(q.value.trim())}` : location.pathname);
+      icin.hidden = s.length > 1;
+      if (s.length < 2) { liste.replaceChildren(); durum.textContent = ''; return; }
+      let satirlar: Satir[];
+      try { satirlar = hazir ??= await (veri ??= fetch('/arsiv.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })); }
+      catch { veri = null; durum.textContent = 'Arşiv yüklenemedi. Bağlantınızı denetleyip yeniden arayın.'; return; }
+      if (s !== sade(q.value.trim())) return;
+      const bulunan = satirlar.map((x) => ({ x, i: yer(sade(x[4]), s), b: yer(sade(`${x[2]} ${x[3]}`), s) >= 0 })).filter((r) => r.i >= 0 || r.b);
+      durum.textContent = bulunan.length ? `“${q.value.trim()}” ${bulunan.length} sayfada geçiyor.` : `“${q.value.trim()}” hiçbir raporda geçmiyor. Daha kısa bir kelime deneyin.`;
+      liste.replaceChildren(...bulunan.map(({ x: [no, slug, yer, bas, metin, yil], i }) => {
+        const li = document.createElement('li'), a = document.createElement('a'), p = document.createElement('p'), h = document.createElement('b'), n = document.createElement('span');
+        a.href = `/hareketlilik/${slug}/#s-${no}`; n.textContent = String(no); h.textContent = `${yer}, ${yil}: ${bas}`;
+        const bas0 = i < 80 ? 0 : metin.indexOf(' ', i - 80) + 1, k = Math.max(i, 0);
+        if (i >= 0) { const m = document.createElement('mark'); m.textContent = metin.slice(k, k + s.length); p.append((bas0 ? '…' : '') + metin.slice(bas0, k), m, metin.slice(k + s.length, k + s.length + 130) + '…'); }
+        else p.textContent = metin.slice(0, 200) + '…';
+        a.append(n, h, p); li.append(a); return li;
+      }));
+    };
+    const yaz = () => { clearTimeout(bekle); bekle = window.setTimeout(ara, 120); };
+    q.addEventListener('input', yaz);
+    form.addEventListener('submit', (e) => { e.preventDefault(); ara(); });
+    form.querySelectorAll<HTMLButtonElement>('[data-oneri]').forEach((b) => b.addEventListener('click', () => { q.value = b.dataset.oneri!; ara(); q.focus(); }));
+    const ilk = new URLSearchParams(location.search).get('q'); if (ilk) { q.value = ilk.slice(0, 80); ara(); }
+    return () => clearTimeout(bekle);
+  });
+</script>

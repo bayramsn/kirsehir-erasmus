@@ -1,0 +1,11 @@
+---
+// Kurum logoları (her biri kendi sitesine gider) ve zorunlu sorumluluk notu
+import Yildiz from './Yildiz.astro';
+import { KURUMLAR } from '../data/veri';
+---
+<div class="kunye">
+  <ul aria-label="Destekleyen kurumlar">
+    {KURUMLAR.map((k) => <li><a href={k.url} target="_blank" rel="noopener" aria-label={`${k.ad} (yeni sekmede açılır)`} title={k.ad}><Yildiz /><img src={`/logo/${k.dosya}.webp`} width={k.w} height={k.h} alt="" decoding="async" /></a></li>)}
+  </ul>
+  <p>Bu sitede ifade edilen görüşler Avrupa Komisyonu’na ait değildir. Avrupa Komisyonu ve Türkiye Ulusal Ajansı bu görüşlerden sorumlu tutulamaz.</p>
+</div>

@@ -1,0 +1,9 @@
+---
+// Beş yılın listesi: ana sayfaların ve arşivin sonunda
+import { DONEMLER, tr } from '../data/veri';
+interface Props { baslik: string; simdiki?: number }
+const { baslik, simdiki } = Astro.props;
+---
+<section class="yillar"><h2>{baslik}</h2>
+  <ul>{DONEMLER.filter((d) => d.yil !== simdiki).map((d) => <li><a href={`${d.kok}/`}><b>{d.yil}</b><span>{d.SAYI.hareketlilik} hareketlilik, {d.SAYI.ulke} ülke, {d.SAYI.katilimci} kişi, {tr(d.SAYI.foto)} fotoğraf</span></a></li>)}</ul>
+</section>
