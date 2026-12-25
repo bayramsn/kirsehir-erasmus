@@ -8,6 +8,9 @@ import { CIKIS, DURAK, GIRIS } from '../../data/hikaye';
 export const getStaticPaths = yilYollari;
 interface Props { d: Yil }
 const { d } = Astro.props, { H, SAYI, AYLAR, onsoz } = d, ilceler = [...d.ilceler], n = yazi(H.length);
+const soru = new Set(H.flatMap((m) => Object.entries(m.comparison).filter(([, y]) => y).map(([k]) => k))).size;
+// Aynı yere birden çok gidildiyse yıldızlar haritada üst üste gelir: tek yıldız görünür, etiketi kaç kez gidildiğini söyler.
+const ayniYer = (m: (typeof H)[number]) => H.filter((x) => x.x === m.x && x.y === m.y).length;
 const enUzun = Math.max(60, ...(d.ders?.liste.map((x) => x[3]) ?? []));
 const kare = (slug: string, ad: string) => { const f = FOTO[slug]!.find((x) => x.ad === ad); if (!f) throw new Error(`Fotoğraf yok: ${slug}/${ad}`); return f; };
 const kisiler = H.flatMap((m) => m.participants).map((p) => ({ rol: p.role === 'Öğrenci' ? 'Öğrenci' : 'Öğretmen', ilce: okulu[p.schoolId]!.district }));
@@ -25,10 +28,10 @@ const ilk = onsoz.paragraphs[0]!.split('. ')[0]! + '.';
         <span data-satir><span style="font-stretch:65%">AKREDİTASYONU</span></span>
       </h1>
       <ol class="gok__yildizlar">
-        {H.map((m) => (
-          <li>
-            <a href={m.yol} data-yildiz data-x={m.x.toFixed(1)} data-y={m.y.toFixed(1)} data-km={m.km} data-yon={m.yonAdi} data-kay={m.kay} data-gun={m.takvim.toFixed(4)} data-bilgi={`${m.kisa}, ${m.country}: ${m.title}`} style={`--x:${m.x.toFixed(0)};--y:${m.y.toFixed(0)};--kay:${m.kay}`} aria-label={`${m.kisa}, ${m.country}, ${m.datesDisplay}: ${m.title}`}>
-              <Yildiz /><span class:list={['gok__etiket', `e-${m.yon}`]} data-etiket>{m.kay < 1 && m.kisa}</span>
+        {H.map((m, i) => (
+          <li class:list={{ ikiz: H.findIndex((x) => x.x === m.x && x.y === m.y) < i }}>
+            <a href={m.yol} data-yildiz data-x={m.x.toFixed(1)} data-y={m.y.toFixed(1)} data-km={m.km} data-yon={m.yonAdi} data-gun={m.takvim.toFixed(4)} data-bilgi={`${m.kisa}, ${m.country}: ${m.title}`} style={`--x:${m.x.toFixed(0)};--y:${m.y.toFixed(0)}`} aria-label={`${m.kisa}, ${m.country}, ${m.datesDisplay}: ${m.title}`}>
+              <Yildiz /><span class:list={['gok__etiket', `e-${m.yon}`]} data-etiket>{m.kisa}{ayniYer(m) > 1 && ` ×${ayniYer(m)}`}</span>
             </a>
           </li>
         ))}
@@ -44,7 +47,7 @@ const ilk = onsoz.paragraphs[0]!.split('. ')[0]! + '.';
       <div class="gok__sayac" data-sayac aria-hidden="true">
         <p><b data-km>0</b> km <span data-yon></span></p>
         <div class="gok__cizgi"><i data-ay></i></div>
-        <div class="gok__aylar">{AYLAR.map((a) => <span>{a}</span>)}</div>
+        <div class="gok__aylar">{AYLAR.map((a) => <span>{AYLAR.length > 7 ? a.slice(0, 3) : a}</span>)}</div>
       </div>
       <div class="kartlar">
         {H.map((m) => {
@@ -131,7 +134,7 @@ const ilk = onsoz.paragraphs[0]!.split('. ')[0]! + '.';
   </section>
 
   {d.ders && <section class="ders">
-    <div><h2 data-split="lines">Bir ders kaç dakika?</h2><p>{d.ders.yazi}</p><a class="dugme" href={`${d.kok}/karsilastirma/`}>Yedi soruda karşılaştırın</a></div>
+    <div><h2 data-split="lines">Bir ders kaç dakika?</h2><p>{d.ders.yazi}</p><a class="dugme" href={`${d.kok}/karsilastirma/`}>{bas(yazi(soru))} soruda karşılaştırın</a></div>
     <ul>
       {d.ders.liste.map(([ad, slug, a, b]) => <li><a href={`/hareketlilik/${slug}/`}>{ad}</a><span class="ders__cubuk"><i data-cubuk style={`width:${(b / enUzun) * 100}%`} class:list={{ uzar: b > a }}><em style={`width:${(a / b) * 100}%`}></em></i></span><b>{a === b ? a : `${a}-${b}`}<small> dk</small></b></li>)}
     </ul>

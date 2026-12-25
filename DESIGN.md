@@ -1,10 +1,11 @@
-# Kırşehir Erasmus+ 2025
+# Kırşehir Erasmus+
 
 ## Brief
-Konu: Kırşehir İl Millî Eğitim Müdürlüğü'nün 2025 Erasmus+ okul akreditasyonu raporu (199 sayfa).
+Konu: Kırşehir İl Millî Eğitim Müdürlüğü'nün 2021-2025 Erasmus+ okul akreditasyonu raporları (beş rapor, 628 sayfa).
+Yıllar: 2025 kökte (`/`), ötekiler `/2024/` ... `/2021/` altında aynı şablonla. Yıl verisi `src/data/<yıl>.ts` + `rapor-<yıl>.json`; `veri.ts` hepsini tek biçime çevirir. Yeni yıl: iki dosya, `DONEMLER`'e bir satır, `scripts/fotograflar.py <yıl> "<pdf>"`. Halka hep 12 yıldızdır; eksik hareketlilik kadar yıldız harita açılırken söner.
 Okur: öğretmenler, okul müdürleri, veliler, Ulusal Ajans, ev sahibi okullar.
 İşi: 12 hareketliliği bulunur, okunur ve karşılaştırılır kılmak. Dil: Türkçe.
-Varsayımlar: üretim adresi belli değil (`astro.config.mjs`); 2021-2024 raporları henüz yok.
+Varsayımlar: üretim adresi belli değil (`astro.config.mjs`).
 
 ## Concept Card
 Fikir: 12 hareketlilik, Avrupa bayrağındaki 12 yıldız. Halka Kırşehir merkezli bir gök haritasına açılır.

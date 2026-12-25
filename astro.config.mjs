@@ -1,9 +1,11 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Yayına almadan önce `site` değerini gerçek adresle değiştirin: canonical, OG ve site haritası buna bağlı.
+// Canonical, OG ve site haritası bu adresi kullanır. Vercel kendi alan adını derlemede verir; özel alan adı bağlanınca kendiliğinden değişir.
+const alan = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? 'example.com';
+
 export default defineConfig({
-  site: 'https://example.com',
+  site: `https://${alan}`,
   integrations: [sitemap()],
   prefetch: { defaultStrategy: 'hover' },
   build: { inlineStylesheets: 'auto' },

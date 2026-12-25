@@ -115,7 +115,7 @@ export interface AccreditationYear {
 /** 2021-2024 veri dosyalarının kısa yazımı; veri.ts bunu Mobility'ye çevirir. */
 type Kim = [okul: string, adlar: string][]
 export interface Kayit {
-  slug: string; kapak: string; alt: string; yon: 'ust' | 'alt' | 'sag'; kisa: string; kay?: number
+  slug: string; kapak: string; alt: string; yon: 'ust' | 'alt' | 'sag'; kisa: string
   fikir: string; kare: string; kareAlt: string
   ulke: string; sehir: string; yer: [number, number]; tarih: string; tur: ActivityType
   baslik: string; ozet: string

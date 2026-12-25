@@ -10,3 +10,5 @@ scripts/_gecici*
 
 # Kaynak rapor PDF'leri: çoğu GitHub'ın 100 MB dosya sınırını aşıyor
 /*.pdf
+.vercel
+.env*

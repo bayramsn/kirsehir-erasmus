@@ -26,7 +26,7 @@ export const Y2021: Donem = {
       konular: ['STEM', 'Açık hava eğitimi', 'Biyoplastik', 'Sürdürülebilirlik', 'Peyzaj ekolojisi'], sayfa: [4, 13],
     },
     {
-      slug: '2021-malta-kapsayici', kapak: 's022-2', alt: 'Öğretmenler Gozo’da yeşil yamacın önünde, arkada kubbeli ve çan kuleli bir kilise', yon: 'ust', kisa: 'Malta', kay: -1,
+      slug: '2021-malta-kapsayici', kapak: 's022-2', alt: 'Öğretmenler Gozo’da yeşil yamacın önünde, arkada kubbeli ve çan kuleli bir kilise', yon: 'ust', kisa: 'Gozo',
       fikir: 'Çöp şiş ve marshmallow’dan bir yapı kurdular. Tek kural vardı: konuşmak yok.', kare: 's025-1', kareAlt: 'STEM tasarım oyununda gazete ve bantla yapılmış kule',
       ulke: 'Malta', sehir: 'Gozo', yer: [14.25, 36.045], tarih: '6-12 Mart 2023', tur: 'Kurs',
       baslik: 'Kapsayıcı eğitim: herkes aynı sınıfta',
@@ -47,7 +47,7 @@ export const Y2021: Donem = {
       konular: ['Kapsayıcı eğitim', 'STEM tasarımı', 'Farkındalık', 'Çoklu zekâ', 'Tanışma oyunları'], sayfa: [14, 29],
     },
     {
-      slug: '2021-kavala-ogrenci', kapak: 's033-1', alt: 'Denizden Kavala: kale, evler ve bulutlu gökyüzü', yon: 'alt', kisa: 'Kavala', kay: -1,
+      slug: '2021-kavala-ogrenci', kapak: 's033-1', alt: 'Denizden Kavala: kale, evler ve bulutlu gökyüzü', yon: 'alt', kisa: 'Kavala',
       fikir: 'Okulun dışı baştan başa grafitiydi. İçeri girince fikirleri değişti.', kare: 's035-1', kareAlt: 'Kavala’daki üniversitenin laboratuvarında bir ölçüm cihazı',
       ulke: 'Yunanistan', sehir: 'Kavala', yer: [24.4019, 40.9396], tarih: '2-8 Nisan 2023', tur: 'Öğrenci Grup Hareketliliği',
       baslik: 'On beş liselinin Kavala günlüğü',
@@ -72,9 +72,9 @@ export const Y2021: Donem = {
       konular: ['Kimya laboratuvarı', 'Ortak tarih', 'Öğrenci günlüğü', 'Atatürk Evi'], sayfa: [30, 39],
     },
     {
-      slug: '2021-malta-zorbalik', kapak: 's045-2', alt: 'Kurs grubu Malta’da deniz kıyısındaki kayalıklarda', yon: 'alt', kisa: 'Malta', kay: 1,
+      slug: '2021-malta-zorbalik', kapak: 's045-2', alt: 'Kurs grubu Malta’da deniz kıyısındaki kayalıklarda', yon: 'alt', kisa: 'Malta',
       fikir: 'Bir arkadaşının sırtındaki yıldızın her ucuna, onun güzel bir özelliğini yaz.', kare: 's043-1', kareAlt: 'Malta’daki kurs salonunda sunum izleyen öğretmenler',
-      ulke: 'Malta', sehir: 'Malta', yer: [14.25, 36.045], tarih: '10-16 Nisan 2023', tur: 'Kurs',
+      ulke: 'Malta', sehir: 'Malta', yer: [14.45, 35.9], tarih: '10-16 Nisan 2023', tur: 'Kurs',
       baslik: 'Zorbalık nasıl görünür, nasıl ses çıkarır?',
       ozet: 'Altı öğretmen Malta’da bir hafta boyunca akran zorbalığını konuştu, çizdi, canlandırdı. Önce onu tanımayı, sonra ona uğrayan çocuğun yanında durmayı çalıştılar. En çok hatırladıkları, arkadaşlarının sırtına yapıştırdıkları yıldızlar oldu.',
       kurumlar: [{ name: 'Malta kurs merkezi', city: 'Malta', level: 'Öğretmen eğitimi', type: 'Dernek', description: 'Kursu derneğin kurucusu Mark Causon koordine etti, dersleri Anna Dubik verdi.', highlights: ['Sunum, animasyon ve beyin fırtınası', '“Zorbalık Çemberi” canlandırması', 'Fransa, Türkiye ve Malta’nın karşılaştırılması'] }],
@@ -93,7 +93,7 @@ export const Y2021: Donem = {
       konular: ['Akran zorbalığı', 'Siber zorbalık', 'Akran öğrenimi', 'Farkındalık'], sayfa: [40, 47],
     },
     {
-      slug: '2021-budapeste-ogrenci', kapak: 's051-1', alt: 'Öğrenci grubu Budapeşte’deki Fazekas Mihály okulunun kapısında', yon: 'ust', kisa: 'Budapeşte', kay: -1,
+      slug: '2021-budapeste-ogrenci', kapak: 's051-1', alt: 'Öğrenci grubu Budapeşte’deki Fazekas Mihály okulunun kapısında', yon: 'sag', kisa: 'Budapeşte',
       fikir: 'Son gün sahneye çıkıp Kırşehir’in oyunlarını oynadılar.', kare: 's059-1', kareAlt: 'Budapeşte’deki okulun sahnesinde Türk ve Macar öğrenciler',
       ulke: 'Macaristan', sehir: 'Budapeşte', yer: [19.0402, 47.4979], tarih: '15-25 Mayıs 2023', tur: 'Öğrenci Grup Hareketliliği',
       baslik: 'İki okul, on bir gün, bir sahne',
@@ -144,7 +144,7 @@ export const Y2021: Donem = {
       konular: ['Yabancı dil', 'Okul mimarisi', 'Matematik karşılaştırması', 'Öğrenci sorumluluğu'], sayfa: [61, 70],
     },
     {
-      slug: '2021-kavala-ogretmen', kapak: 's077-2', alt: 'Kavala limanında akşam, yelkenliler ve ışıklar', yon: 'alt', kisa: 'Kavala', kay: 1,
+      slug: '2021-kavala-ogretmen', kapak: 's077-2', alt: 'Kavala limanında akşam, yelkenliler ve ışıklar', yon: 'alt', kisa: 'Kavala',
       fikir: 'Meslek lisesinde lolipop yapıldı, ilk ikram konuklara gitti.', kare: 's076-3', kareAlt: 'Kavala’da mutfak atölyesinde hamur işi hazırlayanlar',
       ulke: 'Yunanistan', sehir: 'Kavala', yer: [24.4019, 40.9396], tarih: '29 Mayıs-4 Haziran 2023', tur: 'İşbaşı Gözlem',
       baslik: 'Sofia Hanım’ın mutfağında ders',
@@ -192,7 +192,7 @@ export const Y2021: Donem = {
       konular: ['Disiplinler arası ders', 'Oyunlaştırma', 'Drama', 'Kütüphane', 'Kapsayıcı eğitim'], sayfa: [79, 91],
     },
     {
-      slug: '2021-budapeste-kurs', kapak: 's094-1', alt: 'Budapeşte’de parlamento binasının önünde Türk bayrağıyla poz veren kalabalık bir grup', yon: 'alt', kisa: 'Budapeşte', kay: 1,
+      slug: '2021-budapeste-kurs', kapak: 's094-1', alt: 'Budapeşte’de parlamento binasının önünde Türk bayrağıyla poz veren kalabalık bir grup', yon: 'alt', kisa: 'Budapeşte',
       fikir: 'Berrak suya karbonat attılar ve salladılar. Zorbalığa uğrayan çocuğun zihni işte böyle bulanıyor.', kare: 's097-1', kareAlt: 'İki öğretmen Budapeşte’de sarı tramvayın önünde',
       ulke: 'Macaristan', sehir: 'Budapeşte', yer: [19.0402, 47.4979], tarih: '22-27 Ağustos 2023', tur: 'Kurs',
       baslik: 'Akran zorbalığı ve bir şişe bulanık su',

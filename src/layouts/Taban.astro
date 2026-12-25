@@ -2,7 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import latinExt from '@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2?url';
 import latin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
-import { DONEMLER, menu, site, tr, yilYolu, type Yil } from '../data/veri';
+import { DONEMLER, menu, site, src, tr, yilYolu, type Yil } from '../data/veri';
 import Kunye from '../components/Kunye.astro';
 import Yildiz from '../components/Yildiz.astro';
 import '../styles/tokens.css';
@@ -10,14 +10,16 @@ import '../styles/engine.css';
 import '../styles/site.css';
 interface Props { d?: Yil; baslik?: string; aciklama?: string; gorsel?: string; ton?: 'kobalt' | 'acik' }
 // d verilmezse sayfa bütün yılların ortağıdır (arşiv, 404); menü son yıla gider.
-const { d: yil, baslik, gorsel = '/og.png', ton = 'acik', ...p } = Astro.props;
+const { d: yil, baslik, ton = 'acik', ...p } = Astro.props;
 const d = yil ?? DONEMLER[0]!, aciklama = p.aciklama ?? d.aciklama, burasi = Astro.url.pathname, menusu = menu(d.kok);
+// og.png 2025'in sayılarını taşıyor; öteki yıllar kendi ilk kapağıyla paylaşılır.
+const gorsel = p.gorsel ?? (d.kok ? src(d.H[0]!.slug, d.H[0]!.kapak) : '/og.png');
 const ad = yil ? d.ad : `${site.ad} 2021-2025`;
 const tamBaslik = baslik ? `${baslik} | ${ad}` : `${site.tamAd} | Kırşehir ${d.yil}`;
 const adres = new URL(Astro.url.pathname, Astro.site).href;
 const jsonLd = {
-  '@context': 'https://schema.org', '@type': 'Report', name: `${d.ad} toplu raporu`, inLanguage: 'tr', url: adres,
-  identifier: d.proje, publisher: { '@type': 'GovernmentOrganization', name: site.kurum }, description: aciklama,
+  '@context': 'https://schema.org', '@type': 'Report', name: yil ? `${d.ad} toplu raporu` : `${ad} toplu raporları`, inLanguage: 'tr', url: adres,
+  identifier: yil ? d.proje : DONEMLER.map((x) => x.proje), publisher: { '@type': 'GovernmentOrganization', name: site.kurum }, description: aciklama,
 };
 ---
 <!doctype html>

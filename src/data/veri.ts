@@ -46,7 +46,7 @@ export const FOTO = fotolar as Record<string, Foto[]>;
 const RAPOR = { 2021: r2021, 2022: r2022, 2023: r2023, 2024: r2024, 2025: r2025 } as unknown as Record<number, Record<string, Sayfa>>;
 
 // Kapak: her hareketliliği en iyi anlatan kare. yon: haritadaki etiketin yıldıza göre yeri.
-type Ek = { kapak: string; alt: string; yon: string; kisa: string; kay?: number };
+type Ek = { kapak: string; alt: string; yon: string; kisa: string };
 const EK: Record<string, Ek> = {
   'portekiz-lousada': { kapak: 's007-1', alt: 'Kırşehirli öğretmenler Lousada’daki okulda Avrupa projeleri panosunun önünde', yon: 'ust', kisa: 'Lousada' },
   'polonya-varsova': { kapak: 's037-1', alt: 'Kurs grubu Varşova’da akşam ışıkları altındaki buz pistinin yanında', yon: 'sag', kisa: 'Varşova' },
@@ -54,15 +54,15 @@ const EK: Record<string, Ek> = {
   'portekiz-montijo': { kapak: 's063-1', alt: 'Dokuz öğretmen Lizbon’da sarı LISBOA harflerinin arkasında', yon: 'ust', kisa: 'Montijo' },
   'danimarka-fredensborg': { kapak: 's083-1', alt: 'Öğretmen grubu Fredensborg Skole’nin çimenliğinden okula yürüyor', yon: 'ust', kisa: 'Fredensborg' },
   'polonya-zamosc': { kapak: 's111-1', alt: 'Öğretmenler ve öğrenciler Zamość’taki okulun merdivenlerinde', yon: 'sag', kisa: 'Zamość' },
-  'macaristan-ogrenci': { kapak: 's126-1', alt: 'Mucur Fatih Ortaokulu öğrencileri Budapeşte’de parlamento binasının önünde', yon: 'ust', kisa: 'Budapeşte', kay: -1 },
-  'macaristan-ogretmen': { kapak: 's131-1', alt: 'Öğretmenler Budapeşte’de bir sınıfta ders gözlüyor', yon: 'alt', kisa: 'Budapeşte', kay: 1 },
-  'hollanda-leerschool': { kapak: 's140-1', alt: 'Öğretmenler Deventer Leerschool’un önünde Türk bayrağıyla', yon: 'ust', kisa: 'Deventer', kay: -1 },
-  'hollanda-steam-kurs': { kapak: 's169-1', alt: 'Saxion Üniversitesi’nde renkli ışıklarla aydınlatılmış laboratuvar', yon: 'alt', kisa: 'Deventer', kay: 1 },
+  'macaristan-ogrenci': { kapak: 's126-1', alt: 'Mucur Fatih Ortaokulu öğrencileri Budapeşte’de parlamento binasının önünde', yon: 'alt', kisa: 'Budapeşte' },
+  'macaristan-ogretmen': { kapak: 's131-1', alt: 'Öğretmenler Budapeşte’de bir sınıfta ders gözlüyor', yon: 'alt', kisa: 'Budapeşte' },
+  'hollanda-leerschool': { kapak: 's140-1', alt: 'Öğretmenler Deventer Leerschool’un önünde Türk bayrağıyla', yon: 'ust', kisa: 'Deventer' },
+  'hollanda-steam-kurs': { kapak: 's169-1', alt: 'Saxion Üniversitesi’nde renkli ışıklarla aydınlatılmış laboratuvar', yon: 'alt', kisa: 'Deventer' },
   'yunanistan-ogrenci': { kapak: 's175-1', alt: 'Denizden Kavala: kale, evler ve kıyı', yon: 'ust', kisa: 'Kavala' },
   'yunanistan-ogretmen': { kapak: 's188-1', alt: 'Öğretmenler Selanik’teki ilkokulun duvar resmi önünde proje pankartıyla', yon: 'alt', kisa: 'Selanik' },
 };
 // Archivo'nun genişlik ekseni: her ülke adı aynı ölçüyü doldurur (scripts/olc.mjs ile ölçüldü).
-export const GENISLIK: Record<string, number> = { Portekiz: 107.5, Polonya: 110.2, İspanya: 112.7, Danimarka: 78.5, Macaristan: 74.7, Hollanda: 98.5, Yunanistan: 76.2 };
+export const GENISLIK: Record<string, number> = { Portekiz: 107.5, Polonya: 110.2, İspanya: 112.7, Danimarka: 78.5, Macaristan: 74.7, Hollanda: 98.5, Yunanistan: 76.2, İtalya: 125, Malta: 125, Çekya: 125, Romanya: 92.5, Almanya: 100.2, Litvanya: 103.5, 'Kuzey Makedonya': 72.5 };
 
 export const KIRSEHIR: [number, number] = [34.1639, 39.1425];
 /** Kırşehir merkezli azimutal eş uzaklık: 1 birim = 1 km, merkezden uzaklıklar gerçek. */
@@ -90,7 +90,7 @@ function kur(m: Mobility, e: Ek, [ilk, ay]: [number, number]) {
     .filter((s) => s.p.length || s.foto.length);
   return {
     ...m, participants: m.participants.map((p) => ({ ...p, name: adi(p.name, p.role) })),
-    x, y, km, aci, takvim: (ayNo(m.datesDisplay) - ilk) / ay, yonAdi: YON[Math.round(aci / 45) % 8]!, foto, kapak, kapakAlt: e.alt, yon: e.yon, kisa: e.kisa, kay: e.kay ?? 0,
+    x, y, km, aci, takvim: (ayNo(m.datesDisplay) - ilk) / ay, yonAdi: YON[Math.round(aci / 45) % 8]!, foto, kapak, kapakAlt: e.alt, yon: e.yon, kisa: e.kisa,
     sayfalar, yol: `/hareketlilik/${m.slug}/`,
   };
 }

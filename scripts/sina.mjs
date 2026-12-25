@@ -41,4 +41,13 @@ await p.evaluate(() => { document.querySelector('header a[href="/okullar/"]').cl
 assert.ok(p.url().endsWith('/karsilastirma/')); assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('h1')).visibility), 'visible', 'üst üste gezinme');
 const q = await b.newPage(); await q.route(/\.js(\?|$)/, (r) => r.abort()); await q.goto(kok + '/'); await q.waitForTimeout(7300);
 assert.ok(!(await q.locator('#loader').isVisible()) && (await q.locator('h1').isVisible()), 'betiksiz açılış'); await q.close();
+// Yıllar: her yılın ana sayfası halkada 12 yıldızla açılır, yıl düğmesi aynı türden sayfaya götürür, arama eski yılları da bulur
+for (const [y, n] of [['2021', 9], ['2022', 9], ['2023', 7], ['2024', 8]]) {
+  await p.goto(`${kok}/${y}/`);
+  assert.deepEqual(await p.evaluate(() => ['.dizin li', '.gok__yildizlar a', '[data-dolgu]'].map((s) => document.querySelectorAll(s).length)), [n, n, 12 - n], y);
+}
+await p.goto(kok + '/okullar/'); await dur(2000); await p.click('.ust__yil a[href="/2023/okullar/"]'); await dur(2500);
+assert.ok(p.url().endsWith('/2023/okullar/')); assert.equal(await p.textContent('.ust__yil [aria-current]'), '2023');
+await p.goto(kok + '/arsiv/?q=Tefeyyüz'); await p.waitForSelector('[data-sonuc] a');
+assert.ok((await p.textContent('[data-sonuc]')).includes('2023'), 'eski yıllar aranmıyor');
 assert.deepEqual(hata, []); console.log('gezinme sınaması geçti'); await b.close();

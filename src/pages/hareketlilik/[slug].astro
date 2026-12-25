@@ -4,7 +4,7 @@ import Yildiz from '../../components/Yildiz.astro';
 import Kare from '../../components/Kare.astro';
 import Buyutec from '../../components/Buyutec.astro';
 import { YILDIZ_YOL } from '../../motion/yildiz';
-import { ara, DONEMLER, okulu, src, tr, type Hareketlilik, type Yil } from '../../data/veri';
+import { ara, DONEMLER, okulu, src, type Hareketlilik, type Yil } from '../../data/veri';
 export const getStaticPaths = () => DONEMLER.flatMap((d) => d.H.map((m, i) => ({ params: { slug: m.slug }, props: { d, m, sonraki: d.H[(i + 1) % d.H.length]! } })));
 interface Props { d: Yil; m: Hareketlilik; sonraki: Hareketlilik }
 const { d, m, sonraki } = Astro.props;
@@ -82,9 +82,9 @@ const r = Math.min(46, (m.km / 3700) * 46), rad = (m.aci * Math.PI) / 180;
     <h2 class="bolum-ad" data-split="lines">Raporun kendisi, sayfa sayfa</h2>
     {m.sayfalar.map((s) => (
       <article class:list={['sayfa', { yazisiz: !s.p.length, tek: s.foto.length === 1 }]} id={`s-${s.no}`}>
-        <header><p>s. {s.no}{s.g && <span>{s.g}</span>}</p><h3>{s.b}</h3></header>
+        <header><p>s. {s.no}{s.g && <span>{s.g}</span>}</p>{s.b && <h3>{s.b}</h3>}</header>
         {s.p.length > 0 && <div class="sayfa__yazi">{s.p.map((p) => <p>{p}</p>)}</div>}
-        {s.foto.length > 0 && <div class="sayfa__foto">{s.foto.map((f, i) => <Kare slug={m.slug} f={f} baslik={s.b} yer={m.kisa} no={i + 1} n={s.foto.length} />)}</div>}
+        {s.foto.length > 0 && <div class="sayfa__foto">{s.foto.map((f, i) => <Kare slug={m.slug} f={f} baslik={s.b || `Rapor sayfa ${s.no}`} yer={m.kisa} no={i + 1} n={s.foto.length} />)}</div>}
       </article>
     ))}
   </section>

@@ -5,12 +5,16 @@ import type { Donem } from './types';
 
 const ortak = (slug: string) => { const { not, ...k } = Y2021.kayitlar.find((x) => x.slug === slug)!; return k; };
 
+// 2022 raporu aynı günü kendi cümlesiyle anlatıyor (s. 7).
+const kavala = ortak('2021-kavala-ogrenci');
+kavala.gun = kavala.gun.map((g) => (g[4]?.soz ? [g[0], g[1], g[2], g[3], { soz: 'Manzaranın bir tarafı Kavala’nın betonlaşmış şehri, diğer tarafı ise masmavi Ege sularıyla kaplıydı.' }] : g));
+
 export const Y2022: Donem = {
   yil: 2022, proje: '2022-1-TR01-KA121-SCH-000065916', sayfa: 99,
   ogrenci: 'Kırşehir Lisesi’nden beş öğrenci Kavala’ya, Mucur Şehit Ramazan Karaca Anadolu Lisesi’nden dört öğrenci Budapeşte’ye gitti.',
   kayitlar: [
     {
-      ...ortak('2021-kavala-ogrenci'), slug: '2022-kavala', kapak: 's007-1', kare: 's009-1', kay: 0, sayfa: [4, 13],
+      ...kavala, slug: '2022-kavala', kapak: 's007-1', kare: 's009-1', sayfa: [4, 13],
       baslik: 'Beş liseli, su kemerinden Atatürk Evi’ne',
       ozet: 'Kırşehir Lisesi’nden beş öğrenci, aynı otobüsteki öteki liselilerle Kavala’ya gitti. On iki saat İstanbul’a, on saat Yunanistan’a: yol uzundu, defterleri doluydu. Kaleyi, kimya laboratuvarını ve Selanik’teki evi kendi cümleleriyle anlattılar.',
       kim: [['kirsehir-lisesi', 'Orhan Emre Akça, Neriman Yazer, Kardelen Duman, Ayşe Kardelen Arduç, Beyza Betül Şahin']],
@@ -54,7 +58,7 @@ export const Y2022: Donem = {
       konular: ['Açık uçlu sınav', 'Sanat tarihi', 'Yaşam boyu öğrenme', 'Kitap döngüsü', 'Çevre bilinci'], sayfa: [40, 50],
     },
     {
-      slug: '2022-prag-gozlem', kapak: 's056-1', alt: 'Prag’daki Educanet’te oyun halısı ve çalışma masaları aynı sınıfta', yon: 'ust', kisa: 'Prag', kay: -1,
+      slug: '2022-prag-gozlem', kapak: 's056-1', alt: 'Prag’daki Educanet’te oyun halısı ve çalışma masaları aynı sınıfta', yon: 'ust', kisa: 'Prag',
       fikir: 'Notların en iyisi 1, en kötüsü 5. İki zayıf alan yaz okuluna kalıyor.', kare: 's056-2', kareAlt: 'Educanet’te ders sırasında gülümseyen öğretmen',
       ulke: 'Çekya', sehir: 'Prag', yer: [14.4378, 50.0755], tarih: '27 Kasım-3 Aralık 2023', tur: 'İşbaşı Gözlem',
       baslik: 'Educanet’te Andrew’un sınıfı, dönüşte kar',
@@ -66,7 +70,7 @@ export const Y2022: Donem = {
         ['28 Kasım Salı', 'Derste oyun', 'Andrew derslerinde kullandığı bir oyunu öğretmenlere oynattı.', ['Öğleden sonra Prag Kalesi gezildi.']],
         ['29 Kasım Çarşamba', 'Sınıf sınıf', 'Farklı düzeylerdeki sınıflar görüldü, sertifikalar alındı.', []],
         ['30 Kasım Perşembe', 'Dresden', 'Hafif kar altında sınırın öte yanına günübirlik yolculuk.', ['Semperoper ve Zwinger Sarayı görüldü.']],
-        ['1 Aralık Cuma', 'Karda kalan otobüs', 'Prag-Brno yolu kapandı; Viyana’ya ancak gece varıldı.', ['Yolda iki saat, Brno’da iki buçuk saat beklendi.', 'Ertesi gün “yeni bilgi, deneyim ve anılarla” eve dönüldü.']],
+        ['1 Aralık Cuma', 'Karda kalan otobüs', 'Prag-Brno yolu kapandı; Viyana’ya ancak gece varıldı.', ['Yolda iki saat, Brno’da iki buçuk saat beklendi.', 'Ertesi gün “yeni bilgi, deneyim ve anılarımızla” eve dönüldü.']],
       ],
       cevap: { dijital: 'Raporda öne çıkan araç oyun: İngilizce dersi oyunla işleniyor.', akilda: 'Beşli not sisteminde en yüksek notun 1 olması.' },
       sistem: ['Anaokulu üç yaşında başlayabiliyor, dört yaşından sonra zorunlu.', 'İlkokul beş, ortaokul üç yıl sürüyor.', 'İngilizce, matematik ve Çekçe geçiş için belirleyici.', 'Lisenin sonunda olgunluk sınavı, ardından üniversitelerin kendi kabul sınavı var.', 'İki zayıfı olan öğrenci yaz okuluna katılabiliyor.'],
@@ -99,7 +103,7 @@ export const Y2022: Donem = {
       konular: ['Alman okul sistemi', 'Mesleki yönlendirme', 'Portföy', 'Kaynaştırma', 'Dil desteği'], sayfa: [60, 69],
     },
     {
-      slug: '2022-budapeste-ogretmen', kapak: 's073-1', alt: 'Öğretmenler Budapeşte’deki bir sınıfta küçük öğrencilerle', yon: 'alt', kisa: 'Budapeşte', kay: 1,
+      slug: '2022-budapeste-ogretmen', kapak: 's073-1', alt: 'Öğretmenler Budapeşte’deki bir sınıfta küçük öğrencilerle', yon: 'alt', kisa: 'Budapeşte',
       fikir: 'Nefes darlığı çeken çocuklar için okulun içine bir tuz odası yapılmış.', kare: 's076-2', kareAlt: 'Budapeşte’de beden eğitimi dersinde büyük toplarla yarışan çocuklar',
       ulke: 'Macaristan', sehir: 'Budapeşte', yer: [19.0402, 47.4979], tarih: '28 Ocak-4 Şubat 2024', tur: 'İşbaşı Gözlem',
       baslik: 'Tuz odası, ayı evi ve gitarla İngilizce',
@@ -123,7 +127,7 @@ export const Y2022: Donem = {
       konular: ['İki dilli eğitim', 'Yardımcı öğretmen', 'Özel eğitim', 'Geri dönüşüm', 'Müzikle dil'], sayfa: [70, 79],
     },
     {
-      slug: '2022-prag-kurs', kapak: 's084-1', alt: 'Öğretmenler Prag’daki kursun sonunda sahnede sertifikalarıyla', yon: 'alt', kisa: 'Prag', kay: 1,
+      slug: '2022-prag-kurs', kapak: 's084-1', alt: 'Öğretmenler Prag’daki kursun sonunda sahnede sertifikalarıyla', yon: 'alt', kisa: 'Prag',
       fikir: 'Dört günde dijital sınıf: önce bir internet sitesi, sonra Kahoot, Socrative ve Edmodo.', kare: 's083-1', kareAlt: 'Prag’daki kurs salonunda “Digital Class” sunumu',
       ulke: 'Çekya', sehir: 'Prag', yer: [14.4378, 50.0755], tarih: '6-12 Mayıs 2024', tur: 'Kurs',
       baslik: 'Dijital sınıf nasıl kurulur?',

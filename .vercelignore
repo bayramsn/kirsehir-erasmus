@@ -1,0 +1,9 @@
+/*.pdf
+/eski-site
+/.shots
+/dist
+/scripts
+node_modules
+.astro
+.env*
+.DS_Store

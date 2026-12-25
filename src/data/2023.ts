@@ -117,7 +117,7 @@ export const Y2023: Donem = {
       konular: ['Plickers', 'Kodlama', 'Kapsayıcı eğitim', 'Oyunla matematik'], sayfa: [56, 67],
     },
     {
-      slug: '2023-budapeste', kapak: 's068-1', alt: 'Öğrenciler Budapeşte’deki okulun kırmızı perdeli salonunda', yon: 'ust', kisa: 'Budapeşte',
+      slug: '2023-budapeste', kapak: 's068-1', alt: 'Öğrenciler Budapeşte’deki okulun kırmızı perdeli salonunda', yon: 'sag', kisa: 'Budapeşte',
       fikir: 'Okulun beşte dördü yabancı. Öğretmen girince kimse ayağa kalkmıyor.', kare: 's076-1', kareAlt: 'Budapeşte’de iki kişilik sıralarda ders işleyen sınıf',
       ulke: 'Macaristan', sehir: 'Budapeşte', yer: [19.0402, 47.4979], tarih: '24-30 Kasım 2024', tur: 'Öğrenci Grup Hareketliliği',
       baslik: 'Beşte dördü yabancı bir okul',

@@ -32,7 +32,9 @@ onPage(({ intro }) => {
   const satirlar = hepsi('[data-satir] > span'), giris = sec('[data-giris]'), not = sec('[data-not]'), son = sec('[data-son]'), gec = sec('.gok__gec');
   const sayac = sec('[data-sayac]'), km = sec('[data-sayac] [data-km]'), yon = sec('[data-sayac] [data-yon]'), ay = sec('[data-ay]');
   const kartlar = hepsi('[data-kart]').map((el) => ({ el, foto: el.querySelector<HTMLElement>('[data-foto]')!, img: el.querySelector<HTMLElement>('[data-foto] img')!, rozet: el.querySelector<HTMLElement>('[data-rozet]')!, kutu: el.querySelector<HTMLElement>('[data-yazi]')!, yazi: el.querySelectorAll<HTMLElement>('[data-yazi] > *') }));
-  const veri = yildizlar.map((el) => ({ el, x: +el.dataset.x!, y: +el.dataset.y!, km: +el.dataset.km!, yon: el.dataset.yon!, kay: +el.dataset.kay!, gun: +el.dataset.gun!, svg: el.querySelector<SVGElement>('svg')!, et: el.querySelector<HTMLElement>('[data-etiket]')! }));
+  const veri = yildizlar.map((el) => ({ el, x: +el.dataset.x!, y: +el.dataset.y!, km: +el.dataset.km!, yon: el.dataset.yon!, gun: +el.dataset.gun!, svg: el.querySelector<SVGElement>('svg')!, et: el.querySelector<HTMLElement>('[data-etiket]')! }));
+  // Aynı yere giden yıldızlar tam üst üste iner; o an varılan, yoksa ilki görünür.
+  const ayniYer = veri.map((d) => veri.flatMap((v, i) => (v.x === d.x && v.y === d.y ? [i] : [])));
   const dolgu = hepsi('[data-dolgu]'), N = veri.length, HALKA = N + dolgu.length, TOPLAM = GIRIS + N * DURAK + CIKIS;
 
   let kara: Path2D | null = null, secili: Path2D | null = null, kirli = true;
@@ -115,14 +117,14 @@ onPage(({ intro }) => {
     });
     veri.forEach((d, n) => {
       const t = inOut(bant((u - 0.22 - n * 0.05) / 1.05)), { a, hx, hy } = halka(n);
-      const gx = ox + d.x * k.s + d.kay * 13, gy = oy + d.y * k.s, kavis = Math.sin(t * Math.PI) * 80;
+      const gx = ox + d.x * k.s, gy = oy + d.y * k.s, kavis = Math.sin(t * Math.PI) * 80;
       d.el.style.transform = `translate3d(${(kar(hx, gx, t) + kavis * Math.sin(a)).toFixed(1)}px,${(kar(hy, gy, t) - kavis * Math.cos(a)).toFixed(1)}px,0)`;
       const varis = n === etkin ? yol : 0, kirp = t > 0.99 ? 1 + 0.09 * Math.sin(zaman * 1.6 + n * 1.9) : 1;
       d.svg.style.transform = `scale(${(kar(1, kar(dar ? 0.3 : 0.36, 0.95, varis), t) * kirp).toFixed(3)}) rotate(${(t * 72 + varis * 72).toFixed(1)}deg)`;
       // Yolculukta sayaç ile kartın altına düşen yıldızlar çekilir; varılan yerin adını kart söyler.
       const engel = etkin >= 0 && n !== etkin && (gx < 0 || gx > w || gy < 0 || gy > h || (dar ? gy < h * 0.17 || gy > h * 0.33 : gx < w * 0.42 && gy > h * 0.74));
-      d.el.style.visibility = engel ? 'hidden' : 'visible';
-      d.et.style.opacity = String(bant((t - 0.85) / 0.15) * (etkin >= 0 && veri[etkin]!.x === d.x ? 1 - yol : 1)); // aynı şehirdeki ikiz yıldızın etiketi de çekilir
+      d.el.style.visibility = engel || (t > 0.99 && n !== (ayniYer[n]!.includes(etkin) ? etkin : ayniYer[n]![0])) ? 'hidden' : 'visible';
+      d.et.style.opacity = String(bant((t - 0.85) / 0.15) * (n === etkin ? 1 - yol : 1));
     });
 
     if (hareketli) {

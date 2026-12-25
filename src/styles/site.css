@@ -10,6 +10,8 @@ main p a, .alt__bilgi p a { text-decoration: underline; text-underline-offset: 0
 main p a:hover { text-decoration-thickness: 3px; }
 .bolum-ad { font-size: var(--t-xl); font-stretch: 82%; max-width: 14em; }
 [data-ton='kobalt'] :focus-visible, footer :focus-visible, .gok :focus-visible, .kisiler :focus-visible { outline-color: var(--c-sari); }
+/* Mavi sayfaların açık bölümlerinde sarı çerçeve görünmez */
+[data-ton='kobalt'] :is(.dizin, .nehir, .ders, .mektup, .yillar, .rapor, .ozet, .gunluk, .soru, .kurumlar) :focus-visible { outline-color: var(--c-fg); }
 
 /* Düğme: yıldızdan dolan zemin */
 .dugme { position: relative; isolation: isolate; overflow: clip; display: inline-block; padding: 0.85em 1.4em; border: 1.5px solid currentColor; font-weight: 650; font-size: var(--t-s); line-height: 1.2; text-decoration: none !important; transition: color 0.3s; }
@@ -142,7 +144,8 @@ html:not(.motion) .gok__sahne { --s: calc(min(72vw, 100svh) / 3900); --cx: 78vw;
 html:not(.motion) .gok__baslik { margin-left: var(--gutter); }
 html:not(.motion) .gok__yedek { height: auto; max-width: none; left: calc(var(--cx) - 6400 * var(--s)); top: calc(var(--cy) - 4800 * var(--s)); width: calc(10000 * var(--s)); }
 html:not(.motion) .gok__yildizlar { height: 105svh; }
-html:not(.motion) .gok__yildizlar a { --b: 26px; left: calc(var(--cx) + var(--x) * var(--s) + var(--kay) * 13px); top: calc(var(--cy) + var(--y) * var(--s)); }
+html:not(.motion) .gok__yildizlar a { --b: 26px; left: calc(var(--cx) + var(--x) * var(--s)); top: calc(var(--cy) + var(--y) * var(--s)); }
+html:not(.motion) .gok__yildizlar .ikiz { display: none; }
 html:not(.motion) .gok__giris { position: relative; padding: 2rem 0; }
 html:not(.motion) .gok__not { position: static; visibility: visible; margin: 2rem var(--gutter); }
 html:not(.motion) :is(.gok__sayac, .gok__kaydir, .gok__son, .gok__gec) { display: none; }
@@ -204,7 +207,7 @@ html:not(.motion) .kurumlar :is(a, .kurumlar__son) { justify-self: start; } html
 .dizin li { border-bottom: 1px solid var(--c-line); }
 .dizin a { position: relative; display: grid; grid-template-columns: 4.4em 1fr; gap: 0.2rem 1rem; align-items: center; padding-block: 1rem; transition: color 0.3s; }
 .dizin a > .yildiz { position: absolute; left: 0; top: 50%; width: 2.4rem; translate: 0 -50%; color: var(--c-kobalt); scale: 0; rotate: -90deg; transition: scale 0.6s var(--e-out), rotate 0.6s var(--e-out); }
-.dizin__ulke { grid-column: 1 / -1; font-size: 20.8vw; font-weight: 820; line-height: 0.9; letter-spacing: -0.025em; white-space: nowrap; transition: translate 0.6s var(--e-out); }
+.dizin__ulke { grid-column: 1 / -1; font-size: 20.8vw; font-weight: 820; line-height: 0.9; letter-spacing: -0.025em; transition: translate 0.6s var(--e-out); }
 .dizin img { width: 4.4em; aspect-ratio: 1; object-fit: cover; grid-row: 2 / 5; }
 .dizin__ad b { display: block; }
 .dizin__ad, .dizin__meta, .dizin__km { font-size: var(--t-s); line-height: 1.4; }
@@ -238,7 +241,7 @@ html:not(.motion) .nehir__kap { overflow-x: auto; }
 .ders { display: grid; gap: 3rem var(--gutter); padding: calc(var(--u) * 12) var(--gutter); background: var(--c-sari); }
 .ders h2 { font-size: var(--t-xl); font-stretch: 82%; }
 .ders p { margin: 1.2rem 0 1.6rem; max-width: 24em; font-size: var(--t-m); line-height: 1.4; }
-.ders li { display: grid; grid-template-columns: 6.4rem 1fr 4.8rem; align-items: center; gap: 1rem; padding-block: 0.55rem; }
+.ders li { display: grid; grid-template-columns: 7.2rem 1fr 4.8rem; align-items: center; gap: 1rem; padding-block: 0.55rem; }
 .ders li a { font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; padding-block: 0.2rem; }
 .ders li a:hover { text-decoration-thickness: 3px; }
 .ders li b { font-size: var(--t-m); font-variant-numeric: tabular-nums; white-space: nowrap; }
